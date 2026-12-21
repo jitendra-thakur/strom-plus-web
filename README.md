@@ -1,69 +1,147 @@
-# StrømPlus
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-wordmark-dark.png">
+    <img src="docs/logo-wordmark.png" alt="StrømPlus" width="300">
+  </picture>
+</p>
 
-Web version of [StrømPlus](https://stromplus.dk): Danish electricity prices with your own meter data, a device planner and a pricing guide. Requires Node 22.18+ (tested on 26), npm and internet access.
+<p align="center">
+  <strong>Danish electricity prices, what one kWh really costs, and your own usage, in the browser.</strong><br>
+  The web version of <a href="https://stromplus.dk">StrømPlus</a>, next to the <a href="https://github.com/stromplus/strom-plus">iOS</a> and <a href="https://github.com/stromplus/strom-plus-android">Android</a> apps.
+</p>
+
+<p align="center">
+  <a href="https://github.com/stromplus/strom-plus-web/actions/workflows/ci.yml"><img src="https://github.com/stromplus/strom-plus-web/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/cookies-none-success" alt="No cookies">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Dansk-informational" alt="English and Danish">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/prices.jpg" alt="Prices page with the price clock and daily chart" width="860">
+</p>
+
+## Features
+
+| | |
+|---|---|
+| **Price clock** | Today's and tomorrow's spot price as a 24-hour clock. Each ray is one quarter-hour; longer and redder rays cost more. Shows the best time in the next 12 hours and the hours to avoid. |
+| **Daily chart** | Hour or 15-minute bars with a per-slot breakdown of spot price and VAT. |
+| **My price · MitID** | Connect your meter through Eloverblik to see your real price per hour: spot, your grid company's tariff, Energinet, electricity tax, VAT and your supplier's add-on. |
+| **My usage** | Monthly and yearly usage in kWh and kr, the split between cheap, normal and expensive hours, where the money went, and your typical day. |
+| **How it works** | A guide to Danish electricity prices: DK1 and DK2, who sets each part of the price, grid tariff by hour, and how to read your bill line by line. |
+| **Privacy first** | No account, no cookies, no tracking. Your Eloverblik token and meter data never leave your browser. |
+
+Works on phones, tablets and desktops, in light and dark mode, in English and Danish.
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/screenshots/usage.jpg" alt="Connect your meter with MitID and Eloverblik"></td>
+    <td><img src="docs/screenshots/mobile.jpg" alt="StrømPlus on a phone"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/now.jpg" alt="What one kWh costs right now, part by part"></td>
+    <td><img src="docs/screenshots/guide.jpg" alt="Guide: how electricity prices work in Denmark"></td>
+  </tr>
+</table>
+
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 22.18 or newer and npm. Nothing else: no database, cloud account or API key.
 
 ```sh
+git clone https://github.com/stromplus/strom-plus-web.git
+cd strom-plus-web
 npm ci
 npm run dev
 ```
 
-Open [StrømPlus](http://127.0.0.1:5176/). The dev server uses port 5176 and stops rather than switching ports if it is busy. `npm test` runs offline tests, `npm run build` type-checks and bundles, and `npm run preview` serves the build with the local API middleware (static files alone won't work). No database, cloud account or credentials are needed.
+Open <http://127.0.0.1:5176>. The dev server serves the app and a small local `/api` that fetches live prices from Energinet, so you see real data straight away.
 
-## Pages
+To try **My usage**, you need your own Eloverblik token (the app explains how). It is optional; everything else works without it.
 
-- **Prices** has two tabs: **Spot price** and **My price · MitID** (your meter's tariffs). When connected, a one-line strip shows the address, supplier and grid company.
-  - **Clock:** styled like Strøm+. Rays are coloured by the day's price thirds, and their length shows the price, so expensive quarters are taller. A glow sits behind a big coloured price, and a green wedge with a time tag marks the best hour in the next 12 hours. "Best time" and "Avoid" chips sit underneath.
-  - **On load:** the hand sweeps from 00:00 to now, and earlier quarters then fade slightly.
-  - **Daily chart:** a 1-hour or 15-minute view with hover tooltips.
-  - **Breakdown:** a kr table showing spot, grid tariff with a Low, High or Peak load badge, system and electricity tax, VAT, supplier markup and total.
-  - **Fits one screen:** clock and chart fit at 1280×800.
-- **My usage** follows the Strøm+ Usage screen:
-  - **Total:** kWh and kr, with the cheap/normal/expensive split. Each hour is ranked against the rest of its own day.
-  - **Bars:** stacked by month or year, in kWh or kr. Tap a bar to select that period.
-  - **Where the money went:** spot, grid and tax, supplier add-on, and fixed fees, each with its share.
-  - **Lists:** a month-by-month table and your typical day.
-  - **Sidebar:** the connection card and your supplier's add-on (kr/kWh) and monthly fee.
-  - **How it's costed:** each metered hour uses that hour's historic spot price and today's tariffs. The grid subscription comes from Eloverblik.
-- **How it works**: the pricing guide (DK1/DK2, who does what, grid tariff by hour, examples).
+### Scripts
 
-The planner is hidden for now; its code stays in `src/Planner.tsx`.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload on port 5176 (fails rather than switching port if it's busy) |
+| `npm test` | Unit tests for price and usage calculations (Node's built-in test runner, offline) |
+| `npm run build` | Type-checks and builds the static site into `dist/` |
+| `npm run preview` | Serves the build, with the local `/api` |
+| `npm run build:lambda` | Bundles the price job (`server/lambda.ts`) into `build/lambda/handler.mjs` |
+| `npm run format` | Formats the code with Prettier |
 
-## MitID and Eloverblik
+Before opening a pull request, run `npm test && npm run build`. CI runs the same checks.
 
-A personal app can't sign you in with MitID directly. Only third parties registered with Energinet (CVR and agreement) can use the MitID consent redirect. The official personal route is used instead:
+## How it works
 
-1. Log in at [eloverblik.dk](https://eloverblik.dk/welcome) with MitID (private).
-2. Go to Datadeling → Opret token, then Kopier til udklipsholder.
-3. Paste the token here. The browser calls the [Customer API](https://api.eloverblik.dk/customerapi/index.html) directly. It syncs meter details, supplier, grid company, tariffs, and monthly and hourly consumption, with a step-by-step checklist.
+```
+                 ┌──────────────────────────────────┐
+ Energinet  ───► │ price job (server/)              │ ──► /api/*.json  (static files)
+ public data     │ every 10 min / 6 h / daily       │            │
+                 └──────────────────────────────────┘            ▼
+                                                       ┌──────────────────┐
+                                                       │  Browser (React) │
+ Eloverblik API ◄──── token + meter data, direct ───── │  all calculation │
+ (your MitID)                                          └──────────────────┘
+```
 
-The token is valid for a year and can be deleted in Eloverblik at any time. By default it is kept in memory only. Tick "Stay connected" to keep it in session storage until the tab closes. Never enter MitID credentials here. Access is localhost-only.
+- **Public prices** are fetched by a small scheduled job and published as static JSON files, so the site needs no running server and loads fast. Locally, `vite.config.ts` serves the same endpoints from `server/feeds.ts`.
+- **Your data** goes straight from your browser to Eloverblik. It never passes through our server.
+- **All calculations** (tariff per hour, taxes, VAT, usage costs) happen in the browser in `src/pricing.ts` and `src/usage.ts`.
 
-## Sources and limits
+### Data sources
 
-- [Energinet DayAheadPrices](https://api.energidataservice.dk/meta/dataset/DayAheadPrices): live prices are cached for 5 minutes, the 400-day history (about 1.6 MB) for 6 hours. Failed loads retry after a minute.
-- [DataHub price list](https://api.energidataservice.dk/meta/dataset/DatahubPricelist) `Nettarif C`, cached for 24 hours.
-- Energinet 11.5 øre/kWh (2026) and 10.5 (2027), plus electricity tax 0.8 øre, before VAT. See the links in the guide.
-- The guide's photos are AI-generated illustrations.
-- Prices are estimates for spot-based contracts, not invoices. Subscriptions are excluded. Eloverblik returns current tariffs only, so past costs use today's tariffs.
-- Check the [data terms](https://www.energidataservice.dk/terms-and-conditions) before any public use.
+| Data | Source | Refresh |
+|---|---|---|
+| Spot prices (DK1, DK2) | Energinet [DayAheadPrices](https://api.energidataservice.dk/meta/dataset/DayAheadPrices) | Every 10 minutes; tomorrow's prices around 13:00 |
+| Price history (400 days) | Energinet DayAheadPrices | Every 6 hours |
+| Grid tariffs | Energinet [DatahubPricelist](https://api.energidataservice.dk/meta/dataset/DatahubPricelist) | Daily |
+| Energinet tariffs, electricity tax | Energinet and [Skattestyrelsen](https://skat.dk/) (rates for 2026 and 2027 in the code) | When the rates change |
+| Your meter, tariffs and usage | [Eloverblik Customer API](https://api.eloverblik.dk/customerapi/index.html), with your token | When you sync |
 
-Price calculations and clock design adapted from [Strøm+](https://github.com/majidkabir/strom-plus/tree/a8d57117e74496b7dae1635a072bfac882fd4f76), Copyright (c) 2026 Majid Ghafouri, [MIT](https://github.com/majidkabir/strom-plus/blob/a8d57117e74496b7dae1635a072bfac882fd4f76/LICENSE).
+Prices are estimates for spot-based contracts, not invoices. Monthly subscriptions are shown separately. Eloverblik only returns today's tariffs, so past costs use today's tariffs.
+
+### Why a token instead of a MitID login?
+
+Only companies registered with Energinet can offer a direct MitID login. The official personal route is used instead: you log in to [eloverblik.dk](https://eloverblik.dk) with MitID, create a token under *Datadeling*, and paste it into the app. The token is kept in memory only, or in `sessionStorage` until the tab closes if you tick *Stay connected*. You can delete it in Eloverblik at any time.
+
+## Project structure
+
+```
+src/
+  App.tsx          layout, navigation, settings
+  Prices.tsx       price clock, daily chart and breakdown
+  Connect.tsx      Eloverblik connection and sync
+  Usage.tsx        usage dashboard
+  Explainer.tsx    "How it works" guide
+  Bill.tsx         how to read your bill
+  Privacy.tsx      privacy and GDPR page
+  pricing.ts       price model: tariffs, taxes, VAT
+  usage.ts         usage and cost calculations
+  eloverblik.ts    Eloverblik API client
+  i18n.ts          English and Danish text
+server/
+  feeds.ts         fetches public Energinet data
+  lambda.ts        scheduled job that publishes /api/*.json
+tests/             unit tests
+public/            icons, manifest and guide images
+```
 
 ## Privacy
 
-No cookies, analytics or trackers. The Eloverblik token lives only in the tab's memory, or in `sessionStorage` if the user ticks "Stay connected". It is sent only to `api.eloverblik.dk`, straight from the browser. Meter data stays in memory. Preferences go in `localStorage`. The only server-side code fetches public Energinet data. The in-app **Privacy & data** page (footer link) says the same in English and Danish. Keep it in sync with the code.
+No cookies, analytics or trackers. The Eloverblik token is sent only to `api.eloverblik.dk`, directly from the browser. Meter data stays in memory, and preferences are saved in `localStorage`. The only server-side code fetches public Energinet data. The in-app **Privacy & data** page says the same in English and Danish; keep it in sync with the code.
 
-## Deploy
+## Deployment
 
-The live site runs on AWS (S3, CloudFront and a small Lambda for the price files). Its infrastructure code is kept privately by the maintainers and isn't part of this repository. This repo provides:
-
-- `npm run build`: the static site in `dist/`. A strict CSP `<meta>` tag is added at build time.
-- `npm run build:lambda`: the price job (`server/lambda.ts`, reusing `server/feeds.ts`), bundled to `build/lambda/handler.mjs`. It publishes public Energinet data as JSON under `/api/` in the site bucket. Test it locally: `LOCAL_OUT=/tmp/out node -e "import('./build/lambda/handler.mjs').then(m => m.handler({ job: 'prices' }))"`.
+The site is static (`dist/`) plus the scheduled price job. The live site runs on AWS: S3 and CloudFront for the site, and a Lambda that writes the `/api` files. It costs a few kroner a month. The infrastructure code is kept privately by the maintainers. Any static host works if something publishes the same `/api/*.json` files.
 
 ## Contributing
 
-Pull requests are welcome. Read [CONTRIBUTING](https://github.com/stromplus/.github/blob/main/CONTRIBUTING.md); report security problems privately ([SECURITY](https://github.com/stromplus/.github/blob/main/SECURITY.md)). The iOS and Android apps live in [strom-plus](https://github.com/stromplus/strom-plus) and [strom-plus-android](https://github.com/stromplus/strom-plus-android).
+Contributions are welcome, from Danish text fixes to new features. Read [CONTRIBUTING](https://github.com/stromplus/.github/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/stromplus/.github/blob/main/CODE_OF_CONDUCT.md). Report security problems privately, as described in [SECURITY](https://github.com/stromplus/.github/blob/main/SECURITY.md).
 
-## Licence
+## Licence and credits
 
-[MIT](LICENSE). The licence covers the code, not the StrømPlus name or logo. Parts adapted from Strøm+ keep their notice in [STROM-PLUS-LICENSE](STROM-PLUS-LICENSE).
+[MIT](LICENSE). The licence covers the code, not the StrømPlus name or logo.
+
+Price calculations and the clock design are adapted from [Strøm+](https://github.com/majidkabir/strom-plus) by Majid Ghafouri, MIT ([notice](STROM-PLUS-LICENSE)). Prices from [Energinet](https://www.energidataservice.dk/); consumption from [Eloverblik](https://eloverblik.dk/). The guide's photos are AI-generated illustrations.
