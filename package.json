@@ -1,0 +1,43 @@
+{
+  "name": "strom-plus-web",
+  "version": "1.0.0",
+  "description": "StrømPlus web app: Danish electricity prices, your usage from Eloverblik and a pricing guide",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src server tests vite.config.ts index.html --single-quote --no-semi --print-width 105",
+    "build:lambda": "esbuild server/lambda.ts --bundle --platform=node --format=esm --target=node22 --external:@aws-sdk/* --outfile=build/lambda/handler.mjs"
+  },
+  "keywords": [],
+  "author": "StrømPlus contributors",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stromplus/strom-plus-web.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,1 @@
+{"name": "StrømPlus — elpriser og forbrug", "short_name": "StrømPlus", "start_url": "/", "display": "standalone", "background_color": "#f4f5fc", "theme_color": "#3844b7", "icons": [{"src": "/stromplus.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

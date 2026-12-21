@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.local
+.env*
+.DS_Store
+build/
+coverage/
+*.log
+# Infrastructure and secrets never belong in this repo
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+*.pem
+*.key

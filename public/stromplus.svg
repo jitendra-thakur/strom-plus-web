@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a5ae0"/>
+      <stop offset="1" stop-color="#23287f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7ef3d4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#7ef3d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd36a"/>
+      <stop offset="1" stop-color="#ff8a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="26" fill="url(#glow)"/>
+  <g stroke-width="2.3" stroke-linecap="round">
+    <line x1="32.00" y1="14.50" x2="32.00" y2="10.30" stroke="#2ee6b6"/>
+    <line x1="36.53" y1="15.10" x2="37.62" y2="11.04" stroke="#2ee6b6"/>
+    <line x1="40.75" y1="16.84" x2="42.85" y2="13.21" stroke="#2ee6b6"/>
+    <line x1="44.37" y1="19.63" x2="47.34" y2="16.66" stroke="#2ee6b6"/>
+    <line x1="47.16" y1="23.25" x2="51.43" y2="20.78" stroke="#2ee6b6"/>
+    <line x1="48.90" y1="27.47" x2="55.10" y2="25.81" stroke="#2ee6b6"/>
+    <line x1="49.50" y1="32.00" x2="58.13" y2="32.00" stroke="#ffc24b"/>
+    <line x1="48.90" y1="36.53" x2="58.67" y2="39.15" stroke="#ff6f6c"/>
+    <line x1="47.16" y1="40.75" x2="55.27" y2="45.44" stroke="#ffc24b"/>
+    <line x1="44.37" y1="44.37" x2="50.22" y2="50.22" stroke="#ffc24b"/>
+    <line x1="40.75" y1="47.16" x2="44.51" y2="53.67" stroke="#ffc24b"/>
+    <line x1="36.53" y1="48.90" x2="38.38" y2="55.82" stroke="#ffc24b"/>
+    <line x1="32.00" y1="49.50" x2="32.00" y2="56.66" stroke="#ffc24b"/>
+    <line x1="27.47" y1="48.90" x2="25.52" y2="56.17" stroke="#ffc24b"/>
+    <line x1="23.25" y1="47.16" x2="19.12" y2="54.31" stroke="#ffc24b"/>
+    <line x1="19.63" y1="44.37" x2="12.74" y2="51.26" stroke="#ffc24b"/>
+    <line x1="16.84" y1="40.75" x2="7.13" y2="46.36" stroke="#ff6f6c"/>
+    <line x1="15.10" y1="36.53" x2="3.19" y2="39.72" stroke="#ff6f6c"/>
+    <line x1="14.50" y1="32.00" x2="1.80" y2="32.00" stroke="#ff6f6c"/>
+    <line x1="15.10" y1="27.47" x2="3.90" y2="24.47" stroke="#ff6f6c"/>
+    <line x1="16.84" y1="23.25" x2="8.41" y2="18.38" stroke="#ffc24b"/>
+    <line x1="19.63" y1="19.63" x2="14.04" y2="14.04" stroke="#ffc24b"/>
+    <line x1="23.25" y1="16.84" x2="20.04" y2="11.29" stroke="#2ee6b6"/>
+    <line x1="27.47" y1="15.10" x2="26.10" y2="9.97" stroke="#2ee6b6"/>
+  </g>
+  <circle cx="32" cy="32" r="13.5" fill="#ffffff"/>
+  <path d="M34.6 21.5 L25.6 33.6 H31.4 L29.4 42.5 L38.6 30.2 H32.7 Z" fill="url(#bolt)" stroke="#e0662f" stroke-width=".8" stroke-linejoin="round"/>
+</svg>
